@@ -1,0 +1,9 @@
+class User < ApplicationRecord
+    has_many :posts
+    has_many :comments
+
+    validates :username, presence: true
+    validates :username, length: {minimum: 3, maximum: 20}
+    validates :username, uniqueness: true
+
+end
